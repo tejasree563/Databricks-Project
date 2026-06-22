@@ -1,0 +1,54 @@
+AI TOOL DISCLOSURE - Data Management 2 Final Project
+
+Student: Tejasri Elabotharam
+Project: German Electricity Market Analysis - Medallion Architecture on Databricks
+
+AI TOOL USED: Claude (Anthropic)
+
+
+Claude was used extensively throughout the project development for:
+- Databricks architecture design and Medallion pattern implementation
+- PySpark code development for Bronze, Silver, and Gold layers
+- Data cleaning and transformation logic
+- SQL query design for dashboards
+- Error troubleshooting and code optimization
+- API integration (Energy-Charts API, SMARD data parsing)
+
+
+1. MEDALLION ARCHITECTURE DESIGN
+   Prompt: "How should I structure the Bronze, Silver, and Gold layers for electricity price and renewable generation data?"
+   Claude provided:
+   - Bronze: Raw price CSV + API-generated generation data, saved as Delta tables
+   - Silver: Cleaned, aggregated to hourly resolution, joined on timestamp
+   - Gold: Two business-ready tables (renewable_vs_price by bucket, hourly_pattern by time-of-day)
+
+2. CODE DEVELOPMENT - BRONZE LAYER
+   Prompts: 
+   - "How do I read a SMARD CSV with German date format and semicolon separators?"
+   - "How do I pull data from the Energy-Charts API in month-long chunks?"
+   - "How do I clean column names for Delta table compatibility?"
+   Claude provided complete working code for:
+   - CSV reading with proper datetime parsing
+   - Retryable API calls with error handling
+   - Regex-based column name sanitization
+
+3. CODE DEVELOPMENT - SILVER LAYER
+   Prompt: "How do I join 15-minute generation data to hourly price data?"
+   Claude provided: date_trunc groupBy with aggregations to resample generation to hourly, then inner join on timestamp
+
+4. CODE DEVELOPMENT - GOLD LAYER
+   Prompt: "How do I bucket renewable share into categories and create a time-of-day analysis?"
+   Claude provided:
+   - CASE/WHEN logic to bucket renewable_share_pct into Low/Medium/High/Very High
+   - GROUP BY hour_of_day with average aggregations
+   - Both saved as separate Delta tables for dashboard flexibility
+
+5. DASHBOARD VISUALIZATION
+   Prompt: "How do I create a dual-axis line chart showing solar generation (left axis) vs. electricity price (right axis)?"
+   Claude walked through: Databricks visualization editor → Series tab → assign avg_price_eur_mwh to right axis, avg_solar_mw to left
+
+6. DYNAMIC PIPELINE FIX AND TESTING
+   Prompt: "My pipeline requires manual code edits when new data arrives. How do I make it auto-detect the date range from the CSV?"
+   Claude provided: Code to read min/max timestamp from price table, dynamically build month chunks, then fetch matching generation data via API
+
+
