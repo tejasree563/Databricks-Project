@@ -188,27 +188,6 @@ Results:
 * Silver and Gold tables were rebuilt without code changes.
 * Dashboard metrics updated automatically after pipeline execution.
 
-Initial dataset before refresh.
-![alt text](image-1.png)
-
-Dataset after loading additional June 2026 records.
-![alt text](image-2.png)
-
-
-Automated Databricks job scheduled for daily execution.
-![alt text](image-3.png)
-
-
-Dashboard Before Refresh
-![alt text](<Screenshot 2026-06-22 at 00.07.13-2.png>)
-
-![alt text](image-4.png)
-
-Dashboard After Refresh
-![alt text](image-5.png)
-
-![alt text](<Screenshot 2026-06-22 at 00.11.08-1.png>)
-
 The successful refresh demonstrates that the pipeline can accommodate new incoming data while preserving data quality and business logic.
 
 ---
